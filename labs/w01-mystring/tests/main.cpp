@@ -37,7 +37,7 @@ int main() {
     // MyString g(std::move(f));      // 期望 COPY_CTOR！不是 MOVE
     std::vector<MyString> v;
     for (int i = 0; i < 8; ++i) 
-      v.emplace_back("123456789012345");   // 看扩容时打印的是 MOVE 还是 COPY
+      v.emplace_back("123456789012345");   //   看扩容时打印的是 MOVE 还是 COPY
 
 
     return 0;
