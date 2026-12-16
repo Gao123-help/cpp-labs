@@ -60,3 +60,22 @@ MyString& MyString::operator=(const MyString& o) {
 
    return *this;
 }
+
+MyString::MyString(MyString&& o) noexcept : buf_(o.buf_), len_(o.len_) {
+    o.buf_ = nullptr;
+    o.len_ = 0;
+    std::cout << "MOVE\n";
+}
+
+MyString& MyString::operator=(MyString&& o) noexcept {
+    std::cout << "MOVE_ASSIGN\n";
+    if (this == &o) {
+        return *this;
+    }
+    delete[] buf_;
+    buf_ = o.buf_;
+    len_ = o.len_;
+    o.buf_ = nullptr;  // 移动需要将源置空
+    o.len_ = 0;
+    return *this;
+}

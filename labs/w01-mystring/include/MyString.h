@@ -9,6 +9,8 @@ public:
     MyString(const char* s);                   // 从 C 串构造
     MyString(const MyString& other);           // 拷贝构造
     MyString& operator=(const MyString& o);    // 拷贝赋值（Day 4 实现）
+    MyString(MyString&& o) noexcept;              // 移动构造
+    MyString& operator=(MyString&& o) noexcept;   // 移动赋值
     ~MyString();                               // 析构
 
     const char* c_str() const { return buf_; }
