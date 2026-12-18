@@ -11,6 +11,48 @@
 #include <unistd.h>
 #include <utility>
 
+static void test_filehandle() {
+  const char* path = "/tmp/fh_demo.txt";
+  const char kMsg[] = "hello raii";
+  constexpr std::size_t kLen = sizeof(kMsg) - 1;
+  // 准备测试文件
+  {
+    int wfd = ::open(path, O_WRONLY | O_CREAT | O_TRUNC, 0600);
+    assert(wfd >= 0);
+    assert(::write(wfd, kMsg, kLen) == static_cast<ssize_t>(kLen));
+    ::close(wfd);
+  }
+  FileHandle fh(path);
+  assert(fh.valid());
+
+  //移动构造
+  char buf[64] = {};
+  ssize_t n = fh.read(buf, sizeof(buf) - 1);
+  assert(n == static_cast<ssize_t>(kLen));
+  assert(std::strcmp(buf, kMsg) == 0);
+
+  FileHandle fh2(std::move(fh));
+  assert(fh.fd() == -1);
+  assert(fh2.valid());
+
+  // 移动赋值
+  FileHandle fh3(path);
+  int old_fd = fh3.fd();
+  fh3 = std::move(fh2);
+  assert(fh2.fd() == -1);
+  assert(fh3.valid());
+  assert(fh3.fd() != old_fd);
+
+  // 不允许拷贝
+  //FileHandle fh4(fh3);  // 编译错误：禁用拷贝构造
+  // 幂等
+  fh3.close();
+  assert(fh3.fd() == -1);
+  fh3.close();  // 再次关闭，不会崩溃
+  
+
+}
+
 int main() {
     // MyString a;              // DEFAULT
     // MyString b("hello");     // FROM_CSTR
@@ -46,10 +88,11 @@ int main() {
     // for (int i = 0; i < 8; ++i) 
     //   v.emplace_back("123456789012345");   //   看扩容时打印的是 MOVE 还是 COPY
 
-  MyString a("Hello, ");
-  MyString b("World!");
-  MyString c = a + b;
-  std::cout << c << "\n";          // 期望：Hello, World!
-  std::cout << a << " + " << b << "\n";
-  return 0;
+  // MyString a("Hello, ");
+  // MyString b("World!");
+  // MyString c = a + b;
+  // std::cout << c << "\n";          // 期望：Hello, World!
+  // std::cout << a << " + " << b << "\n";
+  // return 0;
+  test_filehandle();
 }
