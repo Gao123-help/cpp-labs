@@ -4,6 +4,13 @@
 #include <cassert>
 #include <vector>
 
+#include "FileHandle.h"
+#include <cassert>
+#include <cstdio>
+#include <fcntl.h>
+#include <unistd.h>
+#include <utility>
+
 int main() {
     // MyString a;              // DEFAULT
     // MyString b("hello");     // FROM_CSTR
