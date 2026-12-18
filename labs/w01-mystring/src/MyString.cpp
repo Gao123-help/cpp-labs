@@ -79,3 +79,17 @@ MyString& MyString::operator=(MyString&& o) noexcept {
     o.len_ = 0;
     return *this;
 }
+
+MyString MyString::operator+(const MyString& other) const{
+    size_t n = len_ + other.len_;
+    char* buf = new char[n+1];
+    std::memcpy(buf,buf_,len_);
+    std::memcpy(buf+len_,other.buf_,other.len_);
+    buf[n] = '\0';
+    return MyString(buf,n);
+
+}
+
+std::ostream& operator<<(std::ostream& os, const MyString& s){
+    return os<<s.c_str();
+}

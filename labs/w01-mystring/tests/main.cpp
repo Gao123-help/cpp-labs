@@ -42,10 +42,14 @@ int main() {
 
     // const MyString f("world");
     // MyString g(std::move(f));      // 期望 COPY_CTOR！不是 MOVE
-    std::vector<MyString> v;
-    for (int i = 0; i < 8; ++i) 
-      v.emplace_back("123456789012345");   // 看扩容时打印的是 MOVE 还是 COPY
+    // std::vector<MyString> v;
+    // for (int i = 0; i < 8; ++i) 
+    //   v.emplace_back("123456789012345");   //   看扩容时打印的是 MOVE 还是 COPY
 
-
-    return 0;
+  MyString a("Hello, ");
+  MyString b("World!");
+  MyString c = a + b;
+  std::cout << c << "\n";          // 期望：Hello, World!
+  std::cout << a << " + " << b << "\n";
+  return 0;
 }
